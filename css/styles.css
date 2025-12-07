@@ -1,0 +1,500 @@
+/* ========= VARIABLES SENCILLAS ========= */
+:root {
+    --bg-main: #020617;         /* fondo general */
+    --bg-card: #020617;         /* tarjetas */
+    --bg-panel: #020617;
+    --bg-section: #020617;
+    --bg-hero: #020617;
+    --accent: #22c55e;          /* verde */
+    --accent-soft: #22c55e33;
+    --accent-alt: #3b82f6;      /* azul */
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border-subtle: #1f2937;
+}
+
+/* ========= RESETEO BÁSICO ========= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e5e7eb;
+    background: radial-gradient(circle at top left, #0f172a, #020617 70%);
+}
+
+
+/* ========= TOPBAR ========= */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 32px;
+    background: rgba(2, 6, 23, 0.95);
+    border-bottom: 1px solid #0f172a;
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.brand-name {
+    font-size: 0.95rem;
+}
+
+.topnav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-left: 16px;
+}
+
+.topnav a:hover {
+    color: #fff;
+}
+
+/* ========= HERO ========= */
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;  /* izquierda grande, derecha imagen */
+    gap: 60px;
+    padding: 140px 10vw 140px;
+    background: radial-gradient(circle at top left, #0f172a, #020617 70%);
+    min-height: 95vh;                 /* ocupa prácticamente toda la pantalla */
+    align-items: center;
+}
+
+/* Imagen gigante a la derecha */
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 620px;      /* tamaño máximo de la imagen */
+    height: auto;
+    opacity: 0.95;         /* queda más integrada en el diseño */
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+}
+
+.hero-content {
+    max-width: 900px;       /* el texto ocupa más espacio */
+}
+
+.hero-content h1 {
+    font-size: clamp(4rem, 6vw, 5.4rem);  /* enorme */
+    line-height: 1.03;
+    margin: 20px 0 28px;
+    max-width: 900px;                     /* permite líneas largas */
+}
+
+
+
+.hero-content h1 span {
+    color: var(--accent-alt);
+}
+
+.hero-kicker {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+
+.hero-subtitle {
+    max-width: 800px;       /* más ancho */
+    margin-bottom: 38px;
+    font-size: 1.18rem;     /* más grande */
+    line-height: 1.6;
+}
+
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ========= PANEL HERO ========= */
+.hero-panel {
+    background: #020617;
+    border-radius: 22px;
+    padding: 24px 26px;
+    border: 1px solid #1f2937;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    max-width: 520px;        /* ancho mayor */
+    min-height: 220px;       /* más alto */
+    align-self: center;
+}
+
+
+.hero-panel h2 {
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #f9fafb;
+}
+
+.hero-panel ul {
+    padding-left: 18px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ========= BOTONES ========= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.15s ease-in-out;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #022c22;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #16a34a;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    border-color: #1f2937;
+}
+
+.btn-secondary:hover {
+    background: #0b1120;
+}
+
+/* ========= SECCIONES GENERALES ========= */
+.main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+}
+
+.section {
+    margin-top: 40px;
+    padding: 40px 50px;
+    background: rgba(2, 6, 23, 0.65);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section h2 {
+    color: #f8fafc;
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    color: #e5e7eb;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+}
+
+.section p, 
+.section ul {
+    font-size: 1rem;
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+
+.section ul {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Sección final con CTA */
+.section-last {
+    margin-bottom: 0;
+}
+
+/* ========= GRID DE CARDS INTRO ========= */
+.section-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-narrow {
+    padding: 10px 20px 30px;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #020617;
+    border-radius: 18px;
+    padding: 18px 20px;
+    border: 1px solid #111827;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.05rem;
+    color: #f9fafb;
+}
+
+.card p {
+    margin: 8px 0 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* ========= BLOQUES DE CÓDIGO ========= */
+pre {
+    background: #020617;
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    border: 1px solid #1f2937;
+    margin: 10px 0 18px;
+}
+
+code {
+    font-family: "Fira Code", Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+    color: #e5e7eb;
+}
+
+/* Clase para tareas completadas en el ejemplo */
+.completada {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* ========= CTA ========= */
+/* ======== CTA (más pequeño) ======== */
+.cta-box {
+    margin-top: 40px;
+    padding: 6px 18px 16px 18px;     /* ↓ Antes 22px 20px */
+    border-radius: 14px;     /* ↓ Antes 18px */
+    background: #020617;     
+    border: 1px solid #1d4ed8;
+    text-align: center;
+    max-width: 800px;        /* ↓ Nuevo, reduce ancho */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-title {
+    font-weight: 600;
+    margin-bottom: 3px;      /* ↓ Antes 4px */
+    font-size: 1rem;         /* ↓ Más pequeño */
+}
+
+.cta-text {
+    margin-top: 0;
+    margin-bottom: 12px;     /* ↓ Reduce espacio */
+    color: var(--text-muted);
+    font-size: 0.85rem;      /* ↓ Antes 0.94rem */
+}
+
+/* Botón CTA */
+.cta-box .btn {
+    padding: 8px 20px;       /* ↓ Más pequeño */
+    font-size: 0.85rem;      /* ↓ Más compacto */
+    border-radius: 10px;     
+}
+
+
+/* ========= FOOTER ========= */
+.footer {
+    text-align: center;
+    padding: 18px 10px 30px;
+    font-size: 0.8rem;
+    color: #6b7280;
+    border-top: 1px solid #020617;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 900px) {
+    .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+    gap: 40px;
+    padding: 110px 10vw 80px;   /* más espacio arriba y abajo */
+    background: radial-gradient(circle at top left, #0f172a, #020617 55%);
+    min-height: 85vh;           /* ocupa casi toda la pantalla */
+    align-items: center;        /* centra verticalmente el contenido */
+}
+
+
+    .hero-panel {
+        order: -1;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .topnav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .topnav a {
+        margin-left: 0;
+    }
+}
+/* ========= Estilo Boton Inicio====== */
+.back-btn {
+    display: inline-block;
+    margin: 40px auto 20px;
+    padding: 12px 22px;
+    background: #0ea5e9;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* Logo decorativo en páginas internas */
+.page-logo {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -20px;
+    margin-bottom: 40px;
+    padding-right: 40px;
+}
+
+.page-logo img {
+    width: 220px;
+    height: auto;
+    opacity: 0.15;
+    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.45));
+    transition: 0.25s ease;
+}
+
+/* Efecto hover suave */
+.page-logo img:hover {
+    opacity: 0.35;
+}
+
+.feature-card {
+    background: rgba(2, 6, 23, 0.65);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px 28px 26px 28px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+}
+
+.feature-strip {
+    margin-top: -40px;
+    padding: 40px 10vw 80px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.feature-link {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+/* ==== CTA GRANDE ==== */
+
+.cta-large {
+    background: rgba(31, 98, 214, 0.85)
+    border: 1px solid #7790d75c;
+    border-radius: 18px;
+    padding: 20px 40px 50px; /* 🔥 Mucho menos espacio arriba */
+    max-width: 1200px;
+    margin: 80px auto 30px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+
+/* Título */
+.cta-large .cta-title {
+    font-size: 1.7rem;               /* similar a segunda imagen */
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fafafa;
+}
+
+/* Texto descriptivo */
+.cta-large .cta-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #cbd5e1;
+}
+
+/* Botón */
+.cta-large .cta-button {
+    display: inline-block;
+    background-color: #22c55e;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.cta-large .cta-button:hover {
+    background-color: #16a34a;
+    transform: translateY(-2px);
+}

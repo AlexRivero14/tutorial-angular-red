@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Instalación de Angular – Guía Angular</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Guía Angular</span>
+    </div>
+    <nav class="topnav">
+        <a href="tutorial-angular.html">Inicio</a>
+        <a href="01-introduccion-angular.html">Introducción</a>
+        <a href="02-por-que-angular.html">Por qué Angular</a>
+        <a href="03-requisitos-entorno.html">Requisitos</a>
+        <a href="04-instalacion-angular.html">Instalación</a>
+        <a href="05-hola-mundo-angular.html">Hola Mundo</a>
+        <a href="06-uso-basico-angular.html">Uso básico</a>
+        <a href="07-aplicacion-ejemplo.html">Ejemplo</a>
+        <a href="08-funcionamiento-interno.html">Funcionamiento</a>
+        <a href="09-conclusiones.html">Conclusiones</a>
+    </nav>
+</header>
+
+<main class="main">
+
+    <section class="section">
+
+        <div class="page-logo">
+            <img src="img/angular_logo.png" alt="Angular logo">
+        </div>
+
+        <h2>4. Instalación de Angular</h2>
+
+        <h3>4.1 Comprobar Node y npm</h3>
+        <p>Primero comprobamos si ya tenemos Node.js y npm instalados. En la terminal ejecutamos:</p>
+
+        <pre><code>node -v
+npm -v</code></pre>
+
+        <p>Si aparecen números de versión, ya están instalados. Si no, debemos descargarlos desde la web oficial de Node.js.</p>
+
+        <h3>4.2 Instalar Angular CLI</h3>
+        <p>Una vez instalado Node.js, podemos instalar Angular CLI de forma global:</p>
+
+        <pre><code>npm install -g @angular/cli</code></pre>
+
+        <p>Y comprobamos que funciona correctamente:</p>
+
+        <pre><code>ng version</code></pre>
+
+        <h3>4.3 Versiones recomendadas</h3>
+        <p>En general, se recomienda utilizar:</p>
+        <ul>
+            <li>Una versión LTS (Long Term Support) de <strong>Node.js</strong>.</li>
+            <li>Una versión estable reciente de <strong>Angular</strong> (por ejemplo, 15 o superior).</li>
+        </ul>
+        <p>De este modo nos aseguramos compatibilidad y soporte durante más tiempo.</p>
+
+        <h3>4.4 Variables de entorno y rutas</h3>
+        <p>En la mayoría de casos, npm configura automáticamente el <strong>PATH</strong>. Si el comando <code>ng</code> no se reconoce, puede ser necesario:</p>
+        <ul>
+            <li>Localizar la carpeta de instalación global de npm.</li>
+            <li>Añadir esa ruta manualmente a las variables de entorno del sistema.</li>
+        </ul>
+
+        <h3>4.5 ¿Necesita base de datos?</h3>
+        <p>Angular no se conecta directamente a una base de datos. En su lugar:</p>
+        <ul>
+            <li>Angular se ejecuta en el navegador y se comunica con un <strong>backend</strong> (por ejemplo, Node, Java, .NET…).</li>
+            <li>El backend expone una <strong>API REST</strong>, que devuelve datos en formato JSON.</li>
+        </ul>
+        <p>Angular se encarga de consumir esa API y mostrar los datos al usuario en la interfaz.</p>
+
+    </section>
+
+    <a href="tutorial-angular.html" class="back-btn">← Volver al inicio</a>
+
+</main>
+
+<footer class="footer">
+   <p>℗ Autor: Alejandro Rivero Ballesteros · Desarrollo de Aplicaciones en Red · 2025 </p>
+</footer>
+
+</body>
+</html>

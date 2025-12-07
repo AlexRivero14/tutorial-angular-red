@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5. Hola Mundo en Angular – Guía Angular</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Guía Angular</span>
+    </div>
+    <nav class="topnav">
+        <a href="tutorial-angular.html">Inicio</a>
+        <a href="01-introduccion-angular.html">Introducción</a>
+        <a href="02-por-que-angular.html">Por qué Angular</a>
+        <a href="03-requisitos-entorno.html">Requisitos</a>
+        <a href="04-instalacion-angular.html">Instalación</a>
+        <a href="05-hola-mundo-angular.html">Hola Mundo</a>
+        <a href="06-uso-basico-angular.html">Uso básico</a>
+        <a href="07-aplicacion-ejemplo.html">Ejemplo</a>
+        <a href="08-funcionamiento-interno.html">Funcionamiento</a>
+        <a href="09-conclusiones.html">Conclusiones</a>
+    </nav>
+</header>
+
+<main class="main">
+
+    <section class="section">
+
+        <div class="page-logo">
+            <img src="img/angular_logo.png" alt="Angular logo">
+        </div>
+
+        <h2>5. Primeros pasos: “Hola Mundo” en Angular</h2>
+
+        <h3>5.1 Crear un nuevo proyecto con Angular CLI</h3>
+        <p>En la carpeta donde queremos trabajar, ejecutamos:</p>
+
+        <pre><code>ng new mi-primera-app</code></pre>
+
+        <p>Angular CLI nos hará varias preguntas (si queremos routing, qué tipo de estilos usar, etc.). Para este ejemplo podemos aceptar los valores por defecto.</p>
+
+        <h3>5.2 Estructura básica del proyecto</h3>
+        <p>Después de crearlo, tendremos una estructura similar a:</p>
+
+        <pre><code>mi-primera-app/
+ ├─ src/
+ │  ├─ app/
+ │  │  ├─ app.component.ts
+ │  │  ├─ app.component.html
+ │  │  └─ app.module.ts
+ │  └─ index.html
+ └─ angular.json</code></pre>
+
+        <h3>5.3 Ejecutar la aplicación</h3>
+        <p>Para lanzar la aplicación en modo desarrollo:</p>
+
+        <pre><code>cd mi-primera-app
+ng serve</code></pre>
+
+        <p>Por defecto, la app se abrirá en <code>http://localhost:4200</code>. Cada vez que guardemos cambios, la página se recargará automáticamente.</p>
+
+        <h3>5.4 Modificar el componente principal para mostrar “Hola Mundo”</h3>
+        <p>Editamos el archivo <code>src/app/app.component.html</code> y dejamos:</p>
+
+        <pre><code>&lt;h1&gt;Hola Mundo desde Angular&lt;/h1&gt;</code></pre>
+
+        <p>Al guardar, veremos nuestro mensaje en el navegador. Con esto ya tenemos nuestro primer proyecto Angular funcionando.</p>
+
+    </section>
+
+    <a href="tutorial-angular.html" class="back-btn">← Volver al inicio</a>
+
+</main>
+
+<footer class="footer">
+    <p>℗ Autor: Alejandro Rivero Ballesteros · Desarrollo de Aplicaciones en Red · 2025 </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. Funcionamiento interno – Guía Angular</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Guía Angular</span>
+    </div>
+    <nav class="topnav">
+        <a href="tutorial-angular.html">Inicio</a>
+        <a href="01-introduccion-angular.html">Introducción</a>
+        <a href="02-por-que-angular.html">Por qué Angular</a>
+        <a href="03-requisitos-entorno.html">Requisitos</a>
+        <a href="04-instalacion-angular.html">Instalación</a>
+        <a href="05-hola-mundo-angular.html">Hola Mundo</a>
+        <a href="06-uso-basico-angular.html">Uso básico</a>
+        <a href="07-aplicacion-ejemplo.html">Ejemplo</a>
+        <a href="08-funcionamiento-interno.html">Funcionamiento</a>
+        <a href="09-conclusiones.html">Conclusiones</a>
+    </nav>
+</header>
+
+<main class="main">
+
+    <section class="section">
+
+        <div class="page-logo">
+            <img src="img/angular_logo.png" alt="Angular logo">
+        </div>
+
+        <h2>8. Funcionamiento interno de Angular</h2>
+
+        <h3>8.1 Organización de ficheros</h3>
+        <p>Un proyecto Angular se organiza en:</p>
+        <ul>
+            <li><strong>Módulos</strong> que agrupan componentes y servicios.</li>
+            <li><strong>Componentes</strong> que construyen la interfaz de usuario.</li>
+            <li><strong>Servicios</strong> con lógica reutilizable y acceso a datos.</li>
+        </ul>
+        <p>El módulo raíz, <code>AppModule</code>, importa otros módulos y declara los componentes principales.</p>
+
+        <h3>8.2 Compilación y despliegue</h3>
+        <p>Durante el desarrollo, Angular utiliza un servidor de desarrollo que recompila el código al vuelo. Para generar una versión optimizada para producción se ejecuta:</p>
+
+        <pre><code>ng build --prod</code></pre>
+
+        <p>Este comando genera ficheros estáticos (HTML, CSS, JavaScript) listos para desplegar en cualquier servidor web.</p>
+
+        <h3>8.3 Enrutado básico (routes)</h3>
+        <p>El enrutado permite asociar una URL a un componente concreto. Por ejemplo, podríamos tener rutas como:</p>
+        <ul>
+            <li><code>/inicio</code></li>
+            <li><code>/tareas</code></li>
+            <li><code>/detalle/:id</code></li>
+        </ul>
+        <p>El router de Angular se encarga de mostrar el componente correcto sin recargar toda la página.</p>
+
+        <h3>8.4 Integración con un backend o API</h3>
+        <p>Para comunicarse con un servidor, Angular proporciona el servicio <code>HttpClient</code>:</p>
+        <ul>
+            <li>Permite hacer peticiones <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc.</li>
+            <li>Trabaja de forma reactiva mediante <strong>Observables</strong>.</li>
+            <li>Se integra con los servicios para encapsular toda la lógica de acceso a datos.</li>
+        </ul>
+        <p>De esta forma, Angular se centra en la parte visual mientras que el backend gestiona la base de datos y la lógica de negocio.</p>
+
+    </section>
+
+    <a href="tutorial-angular.html" class="back-btn">← Volver al inicio</a>
+
+</main>
+
+<footer class="footer">
+    <p>℗ Autor: Alejandro Rivero Ballesteros · Desarrollo de Aplicaciones en Red · 2025 </p>
+</footer>
+
+</body>
+</html>

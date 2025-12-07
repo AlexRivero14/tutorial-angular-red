@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7. Aplicación de ejemplo – Guía Angular</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Guía Angular</span>
+    </div>
+    <nav class="topnav">
+        <a href="tutorial-angular.html">Inicio</a>
+        <a href="01-introduccion-angular.html">Introducción</a>
+        <a href="02-por-que-angular.html">Por qué Angular</a>
+        <a href="03-requisitos-entorno.html">Requisitos</a>
+        <a href="04-instalacion-angular.html">Instalación</a>
+        <a href="05-hola-mundo-angular.html">Hola Mundo</a>
+        <a href="06-uso-basico-angular.html">Uso básico</a>
+        <a href="07-aplicacion-ejemplo.html">Ejemplo</a>
+        <a href="08-funcionamiento-interno.html">Funcionamiento</a>
+        <a href="09-conclusiones.html">Conclusiones</a>
+    </nav>
+</header>
+
+<main class="main">
+
+    <section class="section">
+
+        <div class="page-logo">
+            <img src="img/angular_logo.png" alt="Angular logo">
+        </div>
+
+        <h2>7. Aplicación de ejemplo: lista de tareas</h2>
+
+        <h3>7.1 Descripción general</h3>
+        <p>Como ejemplo práctico, vamos a crear una pequeña aplicación de <strong>lista de tareas</strong>. El usuario podrá:</p>
+        <ul>
+            <li>Ver una lista de tareas iniciales.</li>
+            <li>Añadir nuevas tareas.</li>
+            <li>Marcar tareas como completadas.</li>
+        </ul>
+
+        <h3>7.2 Crear un nuevo componente</h3>
+        <p>Generamos un componente llamado <code>lista-tareas</code>:</p>
+
+        <pre><code>ng generate component componentes/lista-tareas</code></pre>
+
+        <h3>7.3 Mostrar la lista de tareas con *ngFor</h3>
+        <p>En <code>lista-tareas.component.ts</code> podemos definir:</p>
+
+        <pre><code>tareas: string[] = [
+  'Estudiar Angular',
+  'Hacer la compra',
+  'Llamar al cliente'
+];</code></pre>
+
+        <p>Y en <code>lista-tareas.component.html</code>:</p>
+
+        <pre><code>&lt;h3&gt;Lista de tareas&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li *ngFor="let tarea of tareas"&gt;
+    {{ tarea }}
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+        <h3>7.4 Gestionar el clic para marcar tareas completadas</h3>
+        <p>Podemos mejorar el componente guardando el estado de cada tarea:</p>
+
+        <pre><code>tareas = [
+  { texto: 'Estudiar Angular', completada: false },
+  { texto: 'Hacer la compra', completada: false },
+  { texto: 'Llamar al cliente', completada: true }
+];
+
+marcarCompletada(tarea: any) {
+  tarea.completada = !tarea.completada;
+}</code></pre>
+
+        <p>Y en la plantilla:</p>
+
+        <pre><code>&lt;ul&gt;
+  &lt;li *ngFor="let tarea of tareas"
+      (click)="marcarCompletada(tarea)"
+      [class.completada]="tarea.completada"&gt;
+    {{ tarea.texto }}
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+        <p>En los estilos del componente definimos la clase:</p>
+
+        <pre><code>.completada {
+  text-decoration: line-through;
+  opacity: 0.6;
+}</code></pre>
+
+        <p>Con esto ya tenemos una pequeña aplicación interactiva desarrollada con Angular.</p>
+
+    </section>
+
+    <a href="tutorial-angular.html" class="back-btn">← Volver al inicio</a>
+
+</main>
+
+<footer class="footer">
+    <p>℗ Autor: Alejandro Rivero Ballesteros · Desarrollo de Aplicaciones en Red · 2025 </p>
+</footer>
+
+</body>
+</html>
